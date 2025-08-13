@@ -1,0 +1,683 @@
+.MuiTableContainer-root {
+  background-color: #f4f5f7 !important;
+}
+
+/* RESET & BASE */
+html,
+body,
+#root,
+.App {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f4f5f7;
+  color: #2d2d2d;
+  overflow-y: hidden;
+  overflow-x: auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 540px;
+  width: 100%;
+}
+
+/* NAVBAR */
+.NavBar {
+  background-color: #1a3b5d;
+  padding: 1rem 2rem;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+  gap: 0.5rem;
+  /* Adds spacing between wrapped rows */
+}
+
+.NavBar h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 2rem;
+  flex: 1 1 200px;
+  /* Allow h1 to shrink/grow */
+  min-height: 32px;
+  max-height: 32px;
+  white-space: nowrap;
+  /* Prevent breaking title */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* MAIN LAYOUT */
+.main-content {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  overflow: hidden;
+  padding: 1rem;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.main-grid {
+  padding: 0;
+  gap: 1rem;
+  max-height: 100%;
+  overflow: hidden;
+}
+
+/* SIDE PANEL */
+.side-panel {
+  flex: 1;
+  background-color: #ffffff;
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  max-height: 100%;
+  overflow-y: auto;
+  min-width: 350px;
+}
+
+.side-panel h2 {
+  margin-top: 0;
+  font-size: 1.2rem;
+  color: #1a3b5d;
+}
+
+.side-panel-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 100%;
+  padding-right: 2rem;
+  /* prevents overflow */
+  box-sizing: border-box;
+}
+
+.side-panel-item label {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 0.95rem !important;
+  color: #1a3b5d !important;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+/* INPUTS */
+/* INPUTS - Unified Font and Style */
+.search-input,
+.updatable-cell-input,
+.multi-chip-select,
+.filter-select {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-size: 0.9rem !important;
+  color: #2d2d2d;
+  box-sizing: border-box;
+}
+
+/* FLOATING LABEL - Enhanced professional version */
+.floating-label-input {
+  position: relative;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+/* The input and textarea styling - removed shifting padding */
+.floating-label-input input[type='text'],
+.floating-label-input textarea {
+  width: 100%;
+  /* Fixed padding that doesn't shift */
+  padding: 1.75rem 0.75rem 0.5rem 0.75rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.95rem;
+  color: #2d2d2d;
+  background: #fdfdfd;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  resize: vertical;
+  outline: none;
+  height: auto;
+}
+
+/* Label styling - always positioned at the top */
+.floating-label-input label {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.4rem;
+  padding: 0 0.25rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.85rem;
+  color: #1a3b5d;
+  font-weight: 500;
+  /* No transitions needed since we're not moving the label */
+  background: transparent;
+  pointer-events: none;
+  /* Disable text selection */
+  user-select: none;
+}
+
+/* Readonly styling */
+.floating-label-input input[readonly],
+.floating-label-input textarea[readonly] {
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+  cursor: default;
+}
+
+/* Special styling for textarea with fixed label */
+.floating-label-input textarea {
+  min-height: 100px;
+}
+
+/* Prevent text selection highlight */
+.floating-label-input * {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Apply matching font size to checkbox labels */
+.checkbox-group label {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.95rem;
+  color: #2d2d2d;
+}
+
+/* Remove blue outline on click for all inputs */
+.floating-label-input input:focus,
+.floating-label-input textarea:focus {
+  outline: none;
+}
+
+/* Search input styling */
+.search-input {
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #fdfdfd;
+  width: 100%;
+}
+
+/* Updatable cell input styling */
+.updatable-cell-input {
+  background: transparent !important;
+  color: inherit !important;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+
+.updatable-cell-input::before {
+  border-bottom: 1px solid transparent !important;
+}
+
+.updatable-cell-input::after {
+  border-bottom: 1px solid currentColor !important;
+}
+
+/* Dropdown styling */
+.multi-chip-form-control {
+  width: 100% !important;
+}
+
+.multi-chip-select {
+  width: 100% !important;
+}
+
+.multi-chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: flex-start;
+  min-height: 32px;
+  padding: 2px 0;
+}
+
+.multi-chip-chip {
+  height: 24px !important;
+  font-size: 0.9rem !important;
+}
+
+.multi-chip-dropdown-paper {
+  max-height: 300px !important;
+  width: 300px !important;
+  overflow-y: auto !important;
+}
+
+.filter-select-form-control {
+  min-width: 60px;
+  margin-right: 8px;
+}
+
+.filter-select {
+  width: 100%;
+}
+
+.filter-select-dropdown-paper {
+  min-width: 60px;
+}
+
+input[type="checkbox"][readonly] {
+  width: 15px;
+  height: 15px;
+  margin: 20px 20px 10px 0px;
+  padding: 20px;
+  display: block;
+  box-sizing: border-box;
+  pointer-events: none;
+  accent-color: #1a3b5d;
+}
+
+td input[type="checkbox"][readonly] {
+  margin: auto;
+  vertical-align: middle;
+}
+
+.checkbox-group {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+/* TABLES */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+thead {
+  background-color: #e2e8f0;
+}
+
+/* ADJUST THIS FOR PRODDASH ROW HEIGHT - THICKNESS */
+tbody td {
+  padding-top: var(--row-padding, 4px) !important;
+  padding-bottom: var(--row-padding, 4px) !important;
+  font-size: 0.9rem !important;
+  line-height: 1.2 !important;
+}
+
+/* ADJUST THIS FOR MTLGRID ROW HEIGHT - THICKNESS */
+tbody tr {
+  height: 39px !important;
+  min-height: 0 !important;
+}
+
+/* Remove hover effect for specific rows */
+.no-hover-tablerow:hover {
+  background-color: transparent !important;
+  cursor: default !important;
+}
+
+.no-hover-detailrow {
+  background-color: #f4f5f7 !important;
+  cursor: default !important;
+}
+
+.no-hover-detailrow:hover {
+  background-color: #f4f5f7 !important;
+  cursor: default !important;
+}
+
+tbody tr:hover {
+  cursor: pointer;
+  background-color: #aaaaaa71 !important;
+}
+
+tbody tr:nth-child(odd) {
+  background-color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f0eeee;
+}
+
+thead tr th,
+tbody td {
+  padding: 2px 6px;   /* smaller padding */
+  font-size: 0.8rem;  /* optional: smaller font */
+}
+
+.comment-col {
+  max-width: 220px;
+  min-width: 120px;
+  width: 18vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* SCROLLABLE GRID */
+.unissued-mtl-grid {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  overflow: auto;
+  max-height: 200px;
+  height: 200px;
+  border-radius: 6px;
+}
+
+
+/* PAGINATION */
+.page-button {
+  background-color: #1a3b5d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.page-button:disabled {
+  background-color: #a0aec0;
+  cursor: not-allowed;
+}
+
+.page-num {
+  font-size: 0.9rem;
+  color: #333;
+  min-width: 70px;
+  text-align: center;
+}
+
+/* Pagination TAB select */
+.MuiTablePagination-root .MuiInputBase-input:focus-visible {  
+  outline: 2px solid #1976d2;
+  outline-offset: 2px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .main-content {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .main-stack,
+  .side-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .side-panel {
+    order: -1;
+    min-width: 100%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-button {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.9rem;
+  }
+
+  .comment-col {
+    width: 100%;
+  }
+}
+
+/* NAVBAR TIMER */
+.navbar-timer-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  float: right;
+}
+
+.navbar-timer {
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.navbar-timer-btn,
+.navbar-side-panel-button {
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  border: none;
+  background: #1a3b5d;
+  color: white;
+  cursor: pointer;
+  outline: 1px solid white;
+}
+
+.navbar-side-panel-button:hover,
+.navbar-timer-btn:hover {
+  background: #3e8e2d;
+}
+
+.navbar-timer-btn.paused {
+  background: #59ba47;
+  outline: none;
+}
+
+/* NAVBAR LOGIN */
+.navbar-login-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 2rem;
+}
+
+.navbar-login-status {
+  font-size: 1rem;
+  color: #e2e8f0;
+  background: #1a3b5d;
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.navbar-login-button {
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  border: none;
+  background: #1a3b5d;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+  outline: 1px solid #fff;
+  transition: background 0.2s;
+}
+
+.navbar-login-button:hover {
+  background: #3e8e2d;
+}
+
+/* NAVBAR TAB FOCUS */
+.navbar-timer-btn:focus-visible,
+.navbar-side-panel-button:focus-visible,
+.navbar-login-button:focus-visible {
+  outline: 2px solid #ffffff;
+  /* or any color you like */
+  outline-offset: 2px;
+}
+
+/* ROW STYLES */
+/* Style for selected row */
+.selected-row {
+  background-color: #c3dafe !important;
+  color: #000000 !important;
+  font-weight: 500;
+}
+
+/* Prevent hover style from applying to selected row */
+.selected-row:hover {
+  background-color: #c3dafe !important;
+  color: #000000 !important;
+  font-weight: 500;
+}
+
+.bottom-section {
+  background-color: #f4f5f7;
+}
+
+/* Hover style for unselected rows */
+.table-row:hover:not(.selected-row) {
+  background-color: #ebf4ff;
+  cursor: pointer;
+}
+
+.small-harness-row {
+  background-color: #00A8A8 !important;
+}
+
+.gray-row {
+  background-color: #969696 !important;
+}
+
+.large-harness-row {
+  background-color: #add8e6 !important;
+}
+
+.parts-row {
+  background-color: #734573 !important;
+  color: #ffffff !important;
+}
+
+.blue-row {
+  background-color: #689BC4 !important;
+  color: #000000;
+}
+
+.pink-row {
+  background-color: #ffc0cb !important;
+}
+
+.green-row {
+  background-color: #98fb98 !important;
+}
+
+.help-row {
+  background-color: #ffd700 !important;
+}
+
+.hot-row {
+  background-color: #B30000 !important;
+  color: #ffffff !important;
+}
+
+.new-row {
+  background-color: #ffa500 !important;
+}
+
+.brown-row {
+  background-color: #6A5339 !important;
+  color: #ffffff !important;
+}
+
+.yellow-row {
+  background-color: #ffff00 !important;
+}
+
+.ERROR_Row {
+  background-color: #FF6161 !important;
+}
+
+.OK_Row {
+  background-color: #61ff61;
+}
+
+.HIGHLIGHT_Row {
+  background-color: #005AA3 !important;
+  color: #ffffff !important;
+}
+
+a,
+a:visited {
+  color: blue;
+}
+
+/* COLUMN RESIZER */
+.column-resizer-wrapper {
+  position: absolute;
+  right: 0;
+  top: 15px;
+  height: 50%;
+  width: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  cursor: col-resize;
+}
+
+.column-resizer {
+  width: 2px;
+  height: 100%;
+  border-radius: 5px;
+  background-color: #efefef;
+  transition: width 0.2s, background-color 0.2s;
+}
+
+.column-resizer-wrapper:hover .column-resizer,
+.column-resizer:active {
+  width: 3px !important;
+  background-color: #1565c0 !important;
+}
+
+/* REORDERABLE COLUMNS */
+.dragging-header {
+  background-color: #e0e0e0 !important;
+  opacity: 0.7;
+  cursor: grabbing;
+}
+
+.drop-target-header-left {
+  border-left: 2px solid #1976d2;
+}
+
+.drop-target-header-right {
+  border-right: 2px solid #1976d2;
+}
+
+.header-cell {
+  cursor: grab;
+}
+
+/* HEADER ICON TAB SELECTION */
+.header-icon-wrapper:has(.header-menu-btn:focus-visible),
+.header-icon-wrapper:has(.header-menu-btn:focus) {
+  width: 20px !important;
+  opacity: 1 !important;
+}
+
+.prod-dash-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #fff;
+}
+
+.mtl-grid-sticky-header {
+  position: sticky;
+  top: 0; /* match parent header height */
+  z-index: 20;
+  background: #fff;
+}
+
+.prod-dash-sticky-search-row {
+  position: sticky;
+  top: 52px; /* height of the sticky header row */
+  z-index: 25;
+  background: #fff;
+}
+
+/* MATERIAL ITEMS COUNT LABEL */
+.unissued-mtl-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.55rem;
+  background-color: #f0f2f5;
+  border-top: 1px solid #d1d5db;
+  gap: 1rem;
+}
+
+/* MENU ICONS */
+.menu-icons {
+  color: #707070;
+}
