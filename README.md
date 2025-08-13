@@ -1,6 +1,6 @@
 # Production Dashboard
 
-A full-stack production dashboard for ERP systems, built with React (frontend) and Node.js/Express (backend). This application provides real-time production data, advanced filtering, column management, authentication, and data updatability.
+A full-stack production dashboard for ERP systems, built with React (frontend) and Node.js/Express (backend). This application provides real-time production data, advanced filtering, custom user grid preferences, authentication, and data updatability.
 
 ---
 
